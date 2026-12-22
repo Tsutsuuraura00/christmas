@@ -3,6 +3,10 @@
    비워두면 테스트 모드로 열려요. */
 const API_URL = "https://script.google.com/macros/s/AKfycbwefxOOiR3X3E97G17SwyJlwnySWqv21f1xA4_82Y5Ix3mpMc0C7w5PZkGgqrR4Kz6j/exec";
 
+/* ───────── 오픈 시각 (한국 시간) ─────────
+   이 시각 전에는 오너먼트가 잠겨 있고, 시간이 되면 자동으로 열려요. 비워두면 바로 열려요. */
+const OPEN_AT = "2026-12-22T16:00:00+09:00";
+
 /* ───────── 상품, 오너먼트, 덕담 설정 ───────── */
 const CONFIG = {
   totalTickets: 600,

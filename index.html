@@ -65,7 +65,7 @@ button:disabled{opacity:.45;cursor:default}
 <p id="mode" style="padding:8px 16px;background:#3b1420;color:#fff;text-align:center;font-size:15px">테스트 모드예요. 기록이 이 브라우저에만 저장돼요.</p>
 <main>
 <section id="tree">
-  <header><h1>먼작귀 치이카와 카페의 크리스마스&nbsp;이벤트</h1><p>오너먼트를 하나 열어보세요</p></header>
+  <header><h1>먼작귀 치이카와 카페의 크리스마스&nbsp;이벤트</h1><p id="lead">오너먼트를 하나 열어보세요</p></header>
   <svg id="hill" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90Q180 0 420 80T1000 40V300H0Z" fill="#fff3df"/><path d="M0 190Q260 90 560 170T1000 140V300H0Z" fill="#fffaf7"/></svg>
   <div id="stage">
     <svg viewBox="0 0 1000 1200" preserveAspectRatio="none" aria-hidden="true">
@@ -282,6 +282,17 @@ async function refresh() {
   const f = document.activeElement?.dataset?.n; all(); if (f) $("board").querySelector(`[data-n="${f}"]`)?.focus({ preventScroll: true });
 }
 
+/* ───────── 오픈 시각: config.js 의 OPEN_AT 전에는 오너먼트를 잠그고 남은 시간을 보여줌 ───────── */
+const openAt = typeof OPEN_AT === "string" && OPEN_AT ? Date.parse(OPEN_AT) : 0, soon = () => Date.now() < openAt;
+const openText = openAt ? new Date(openAt).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", month: "long", day: "numeric", hour: "numeric", ...(openAt % 36e5 ? { minute: "2-digit" } : {}) }) : "";
+const clock = () => {
+  const s = Math.ceil((openAt - Date.now()) / 1000);
+  if (s <= 0) { clearInterval(ticking); $("lead").textContent = "오너먼트를 하나 열어보세요"; all(); return }
+  const p = n => String(n).padStart(2, "0"), h = Math.floor(s / 3600);
+  $("lead").textContent = `${openText}에 열려요. ${h ? h + "시간 " : ""}${p(Math.floor(s / 60) % 60)}분 ${p(s % 60)}초 남았어요`;
+};
+const ticking = soon() ? setInterval(clock, 1000) : 0;
+
 /* ───────── 화면 ───────── */
 // images 폴더 없이 사진만 올라간 경우에도 보이게: 폴더에서 못 찾으면 바깥에서 한 번 더 찾기
 const loose = i => { const u = i.getAttribute("src") || ""; if (u.startsWith("images/")) i.src = u.slice(7) };
@@ -301,10 +312,10 @@ $("deco").innerHTML = [[395,296,510,345,586,246,9],[310,478,500,560,672,424,15],
 
 function drawTree() {
   $("orns").innerHTML = CONFIG.ornaments.slice(0, spots.length).map((o, i) => `<button class="orn ${me.orn == null ? "" : me.orn === i ? "mine" : "off"}" data-i="${i}" aria-label="오너먼트 ${i + 1}" style="left:${spots[i][0]}%;top:${spots[i][1]}%;animation-delay:-${i * .7 % 5}s">${art(i)}</button>`).join("");
-  $("mybar").hidden = me.orn == null;
+  $("mybar").hidden = me.orn == null || soon();
 }
 function drawKuji() {
-  const on = !!me.nick, done = !!me.no, left = V ? T - V.taken.size : null;
+  const on = !!me.nick && !soon(), done = !!me.no, left = V ? T - V.taken.size : null;
   $("tree").hidden = on; $("kuji").hidden = !on; $("ask").hidden = done; $("told").hidden = !done;
   $("who").textContent = $("who2").textContent = me.nick || ""; $("n").textContent = left ?? "…"; $("tot").textContent = T;
   $("mine").hidden = !done && left !== 0; $("pick").hidden = done || !left;
@@ -335,7 +346,7 @@ const all = () => { drawTree(); drawKuji(); drawWin(); drawWall() };
 /* ───────── 동작 ───────── */
 const openMine = () => { $("art").innerHTML = art(me.orn); $("msg").textContent = CONFIG.ornaments[me.orn].text; $("nick").value = me.draft || ""; $("err").textContent = ""; if (!$("od").open) $("od").showModal() };
 $("orns").onclick = e => {
-  const b = e.target.closest(".orn"); if (!b) return; const i = +b.dataset.i;
+  const b = e.target.closest(".orn"); if (!b) return; if (soon()) return toast(`${openText}에 열려요. 조금만 기다려주세요!`); const i = +b.dataset.i;
   if (me.orn != null && me.orn !== i) return toast("오너먼트는 한 사람당 하나만 열 수 있어요.");
   if (me.orn == null) { me.orn = i; save(); drawTree() }
   openMine();
@@ -426,6 +437,7 @@ if (!LIVE) {
 
 $("memo").value = me.memo || "";
 for (let i = 0; i < 22; i++) { const f = document.createElement("i"), z = 4 + i % 4 * 2; f.className = "flake"; f.style.cssText = `left:${i * 37 % 100}%;width:${z}px;height:${z}px;animation-duration:${9 + i % 5 * 2}s;animation-delay:-${i * 1.7}s`; $("tree").append(f) }
+if (soon()) clock();
 all(); refresh();
 if (LIVE) { const tick = () => document.hidden || busy || $("tk").open || refresh(); setInterval(tick, 45000); document.addEventListener("visibilitychange", tick) }
 }
