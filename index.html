@@ -193,6 +193,23 @@ dialog::backdrop{background:#4a1024cc}
 <dialog id="od" aria-labelledby="msg"><div class="card"><button class="x" id="ox" aria-label="닫기">×</button><div id="art"></div><p id="msg"></p>
 <form id="nf"><label for="nick">카페 닉네임</label><input id="nick" maxlength="20" autocomplete="off" placeholder="카페에서 쓰는 닉네임 그대로"><p id="err" role="alert"></p><button id="next">쿠지 뽑으러 가기</button></form></div></dialog>
 <dialog id="tk" aria-label="쿠지 결과"><div id="ticket"><div id="inside" aria-live="polite"></div><div id="cover"><span>크리스마스 쿠지</span><span class="num" id="cno"></span></div></div><button id="tear">쿠지 뜯기</button></dialog>
+<style>
+#sf{display:grid;gap:6px;text-align:start}
+#sf h2{font-size:30px;text-align:center;padding-inline:30px}#sf>p:first-of-type{text-align:center;margin-bottom:8px}
+#sf input:not([type=checkbox]){width:100%;height:50px;border:2px solid #d9a79c;border-radius:12px;padding:0 14px;background:#fff;font-family:inherit;margin-bottom:6px}
+#rule{background:#fdeeda;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.55;margin-top:4px}#rule strong{display:block;color:var(--deep);font-size:16px}
+#sf label.ok{display:flex;gap:10px;align-items:center;min-height:46px}#agree{width:24px;height:24px;flex:none;accent-color:var(--berry)}
+#serr{color:var(--berry);min-height:1.6em;font-size:15px}
+#sd{overflow-y:auto}
+</style>
+<dialog id="sd" aria-labelledby="stit"><div class="card"><button class="x" id="sx" aria-label="닫기">×</button>
+<form id="sf" autocomplete="on" novalidate><h2 id="stit">반택 정보 입력</h2><p id="swhat"></p>
+<label for="sname">이름</label><input id="sname" maxlength="20" autocomplete="name">
+<label for="stel">전화번호</label><input id="stel" type="tel" inputmode="tel" maxlength="16" autocomplete="tel" placeholder="010-0000-0000">
+<label for="sstore">반택 받을 지점</label><input id="sstore" maxlength="40" autocomplete="off" placeholder="예: GS25 ○○점">
+<div id="rule"><strong>배송 정보는 발송 후 7일 이내에 전부 폐기해요.</strong>이름, 전화번호, 지점은 당첨 상품을 반택으로 보내는 데만 쓰고, 카페 운영진만 볼 수 있어요. 동의하지 않으셔도 되지만, 그러면 상품을 보내드릴 수 없어요.</div>
+<label class="ok" for="agree"><input type="checkbox" id="agree">배송 정보 수집과 이용에 동의해요</label>
+<p id="serr" role="alert"></p><button id="sgo">배송 정보 보내기</button></form></div></dialog>
 <div id="load" role="alert" hidden style="position:fixed;z-index:8;inset:auto 16px 16px;max-width:460px;margin:auto;padding:16px;border-radius:18px;background:#3b1420;color:#fff;text-align:center"><p style="margin-bottom:10px">이벤트 기록을 가져오지 못했어요.</p><button id="retry">다시 시도</button></div>
 <div id="toast" role="status" hidden></div>
 
@@ -218,7 +235,7 @@ const patient = async (q, wait) => {
   }
 };
 const queue = id => () => { $(id).textContent = "순서를 기다리는 중이에요…" };
-const sheet = { state: () => V ? call({ a: "state" }) : patient({ a: "state" }), check: q => patient({ a: "check", ...q }, queue("next")), draw: q => patient({ a: "draw", ...q }, queue("go")), memo: q => patient({ a: "memo", ...q }, queue("stick")) };
+const sheet = { state: () => V ? call({ a: "state" }) : patient({ a: "state" }), check: q => patient({ a: "check", ...q }, queue("next")), draw: q => patient({ a: "draw", ...q }, queue("go")), memo: q => patient({ a: "memo", ...q }, queue("stick")), ship: q => patient({ a: "ship", ...q }, queue("sgo")) };
 
 /* ───────── 저장소 2: 테스트 모드 (이 브라우저에만 저장) ───────── */
 const fresh = () => { const w = {}; CONFIG.prizes.forEach(p => { for (let k = 0; k < p.count; k++) { let n; do n = 1 + rnd(T); while (n in w); w[n] = p.grade } }); return { round: newToken(), w, draws: [], memos: [] } };
@@ -237,10 +254,11 @@ const demo = {
     const d = D.draws.find(d => d.token === q.token); if (!d) return { error: "NODRAW" };
     const m = D.memos.find(m => same(m.nick, d.nick)); if (m) Object.assign(m, { text: q.text, color: q.color }); else D.memos.push({ nick: d.nick, text: q.text, color: q.color, t: Date.now() });
     keep(); return { ok: true };
-  }
+  },
+  ship: async () => ({ ok: true }) // 테스트 모드에서는 개인정보를 저장하지 않음
 };
 const store = LIVE ? sheet : demo;
-const WHY = { USED: "이미 쿠지를 뽑은 닉네임이에요.", TAKEN: "방금 다른 분이 뽑은 번호예요. 다른 번호를 골라주세요.", BUSY: "지금 참여하는 분이 많아요. 잠시 후 다시 눌러주세요.", NICK: "카페 닉네임을 적어주세요.", NODRAW: "쿠지를 뽑은 뒤에 메모를 쓸 수 있어요.", TEXT: "하고 싶은 말을 적어주세요." };
+const WHY = { USED: "이미 쿠지를 뽑은 닉네임이에요.", TAKEN: "방금 다른 분이 뽑은 번호예요. 다른 번호를 골라주세요.", BUSY: "지금 참여하는 분이 많아요. 잠시 후 다시 눌러주세요.", NICK: "카페 닉네임을 적어주세요.", NODRAW: "쿠지를 뽑은 뒤에 메모를 쓸 수 있어요.", TEXT: "하고 싶은 말을 적어주세요.", NOWIN: "당첨자만 보낼 수 있어요. 카페 운영진에게 알려주세요.", SHIP: "빠지거나 잘못 적은 칸이 없는지 확인해주세요." };
 const why = e => WHY[e] || "연결이 불안정해요. 잠시 후 다시 눌러주세요.";
 
 /* ───────── 상태: V 는 모두의 기록, me 는 내 진행 상황 ───────── */
@@ -291,6 +309,7 @@ function drawKuji() {
   $("who").textContent = $("who2").textContent = me.nick || ""; $("n").textContent = left ?? "…"; $("tot").textContent = T;
   $("mine").hidden = !done && left !== 0; $("pick").hidden = done || !left;
   $("mine").textContent = done ? `${me.no}번 쿠지 결과: ${me.grade ? me.grade + " " + prize(me.grade).name + " 당첨!" : "꽝! 함께해 주셔서 고마워요."}` : "준비한 쿠지가 모두 소진됐어요.";
+  if (done && me.grade) { const b = document.createElement("button"); b.id = "shipbtn"; b.textContent = me.shipped ? "반택 정보 다시 보내기" : "반택 정보 입력하기"; b.style.cssText = "display:block;margin:12px auto 0"; b.onclick = openShip; if (me.shipped) $("mine").append(document.createElement("br"), "반택 정보를 잘 받았어요."); $("mine").append(b) }
   if (done && V && !myMemo()) { const b = document.createElement("button"); b.textContent = "메모 남기러 가기"; b.style.cssText = "display:block;margin:12px auto 0"; b.onclick = () => $("wall").scrollIntoView({ behavior: "smooth" }); $("mine").append(b) }
   $("tabs").innerHTML = Array.from({ length: Math.ceil(T / 100) }, (_, i) => `<button data-p="${i}" aria-pressed="${i === page}">${i * 100 + 1}~${Math.min(T, i * 100 + 100)}</button>`).join("");
   $("board").innerHTML = V ? Array.from({ length: Math.min(100, T - page * 100) }, (_, i) => { const n = page * 100 + i + 1, g = V.taken.has(n); return `<button data-n="${n}" class="${g ? "gone" : ""}" aria-pressed="${n === sel}" ${g || done || busy ? "disabled" : ""}>${n}</button>` }).join("") : '<p style="grid-column:1/-1;text-align:center;padding:40px 0">쿠지판을 가져오는 중이에요.</p>';
@@ -352,9 +371,24 @@ $("tear").onclick = () => {
   const p = me.grade && prize(me.grade);
   $("inside").className = p ? "hit" : "";
   $("inside").innerHTML = p ? `${shots(p)}<b>${esc(p.grade)} 당첨!</b><span>${esc(p.name)}</span><span>${esc(me.nick)}님, 축하해요</span>` : `<b>꽝</b><span>아쉽지만 새해 복은 당첨이에요.</span>`;
-  $("ticket").className = "torn"; $("tear").textContent = p ? "당첨자 명단 보기" : "메모 남기러 가기";
+  $("ticket").className = "torn"; $("tear").textContent = p ? "반택 정보 입력하기" : "메모 남기러 가기";
 };
-$("tk").onclose = () => { const torn = $("ticket").className; all(); refresh().then(() => { if (torn) $(me.grade ? "win" : "wall").scrollIntoView({ behavior: "smooth" }) }) };
+$("tk").onclose = () => { const torn = $("ticket").className; all(); if (torn && me.grade) { scrollTo(0, 0); openShip() } refresh().then(() => { if (torn && !me.grade) $("wall").scrollIntoView({ behavior: "smooth" }) }) };
+
+/* 당첨자 반택 정보: 이 브라우저에도 남기지 않고 시트로만 보냄 */
+const openShip = () => { $("swhat").textContent = `${me.grade} ${prize(me.grade).name}`; $("serr").textContent = ""; if (!$("sd").open) $("sd").showModal() };
+$("sx").onclick = () => $("sd").close();
+$("sf").onsubmit = async e => {
+  e.preventDefault(); if ($("sgo").disabled) return;
+  const name = norm($("sname").value), tel = $("stel").value.replace(/\D/g, ""), place = $("sstore").value.trim();
+  const bad = !name ? ["이름을 적어주세요.", "sname"] : !/^01\d{8,9}$/.test(tel) ? ["전화번호를 010부터 다시 확인해주세요.", "stel"] : !place ? ["반택 받을 지점을 적어주세요.", "sstore"] : !$("agree").checked ? ["수집과 이용에 동의해주셔야 보낼 수 있어요.", "agree"] : null;
+  if (bad) { $("serr").textContent = bad[0]; return $(bad[1]).focus() }
+  $("serr").textContent = ""; $("sgo").disabled = true; $("sgo").textContent = "보내는 중이에요…";
+  const r = await store.ship({ token: me.token, name, tel, store: place, agree: true });
+  $("sgo").disabled = false; $("sgo").textContent = "배송 정보 보내기";
+  if (r.error) return $("serr").textContent = why(r.error);
+  me.shipped = true; save(); $("sf").reset(); $("sd").close(); drawKuji(); toast(LIVE ? "반택 정보를 잘 받았어요." : "테스트 모드라 저장하지 않았어요.");
+};
 $("mf").oninput = () => { me.memo = $("memo").value; save(); tint() };
 $("mf").onsubmit = async e => {
   e.preventDefault(); if ($("stick").disabled) return; const text = $("memo").value.trim(), color = +$("mf").paper.value; if (!text) { toast(WHY.TEXT); return $("memo").focus() }
