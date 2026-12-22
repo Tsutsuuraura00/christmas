@@ -42,7 +42,7 @@ button:disabled{opacity:.45;cursor:default}
 <style>
 #tree{position:relative;background:radial-gradient(circle at 50% 46%,#fffbe6,#fff0c4 34%,transparent 68%),linear-gradient(#f8dcae,#fbe6c6);overflow:hidden;text-align:center}
 #tree header{position:relative;z-index:3;padding:22px 16px 0}
-#tree header p{margin-top:6px}
+#tree header p{margin-top:8px;font-size:20px}
 #hill{position:absolute;inset:auto 0 0;width:100%;height:34%}
 #stage{position:relative;z-index:2;margin:20px 0 0;width:min(106vw,104svh,1100px);height:max(640px,calc(100svh - 130px));left:50%;transform:translateX(-50%)}
 #stage>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -65,7 +65,7 @@ button:disabled{opacity:.45;cursor:default}
 <p id="mode" style="padding:8px 16px;background:#3b1420;color:#fff;text-align:center;font-size:15px">테스트 모드예요. 기록이 이 브라우저에만 저장돼요.</p>
 <main>
 <section id="tree">
-  <header><h1>오너먼트를 하나 열어보세요</h1><p>한 사람당 하나, 덕담을 읽고 나면 쿠지를 뽑을 수 있어요.</p></header>
+  <header><h1>먼작귀 치이카와 카페의 크리스마스&nbsp;이벤트</h1><p>오너먼트를 하나 열어보세요</p></header>
   <svg id="hill" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90Q180 0 420 80T1000 40V300H0Z" fill="#fff3df"/><path d="M0 190Q260 90 560 170T1000 140V300H0Z" fill="#fffaf7"/></svg>
   <div id="stage">
     <svg viewBox="0 0 1000 1200" preserveAspectRatio="none" aria-hidden="true">
@@ -210,7 +210,15 @@ const call = async q => {
   const c = new AbortController(), t = setTimeout(() => c.abort(), 30000);
   try { return await (await fetch(API_URL, { method: "POST", body: JSON.stringify(q), signal: c.signal })).json() } catch { return { error: "NET" } } finally { clearTimeout(t) }
 };
-const sheet = { state: () => call({ a: "state" }), check: q => call({ a: "check", ...q }), draw: q => call({ a: "draw", ...q }), memo: q => call({ a: "memo", ...q }) };
+// 한꺼번에 몰리면 구글이 일부 요청을 거절함: 간격을 조금씩 늘려가며 자동으로 다시 시도 (같은 확인코드라 두 번 뽑히지 않음)
+const patient = async (q, wait) => {
+  for (let i = 0; ; i++) {
+    const r = await call(q); if ((r.error !== "NET" && r.error !== "BUSY" && r.error !== "FAIL") || i >= 8) return r;
+    wait?.(); await new Promise(f => setTimeout(f, 1500 + Math.random() * 2500 * (i + 1)));
+  }
+};
+const queue = id => () => { $(id).textContent = "순서를 기다리는 중이에요…" };
+const sheet = { state: () => V ? call({ a: "state" }) : patient({ a: "state" }), check: q => patient({ a: "check", ...q }, queue("next")), draw: q => patient({ a: "draw", ...q }, queue("go")), memo: q => patient({ a: "memo", ...q }, queue("stick")) };
 
 /* ───────── 저장소 2: 테스트 모드 (이 브라우저에만 저장) ───────── */
 const fresh = () => { const w = {}; CONFIG.prizes.forEach(p => { for (let k = 0; k < p.count; k++) { let n; do n = 1 + rnd(T); while (n in w); w[n] = p.grade } }); return { round: newToken(), w, draws: [], memos: [] } };
@@ -257,6 +265,10 @@ async function refresh() {
 }
 
 /* ───────── 화면 ───────── */
+// images 폴더 없이 사진만 올라간 경우에도 보이게: 폴더에서 못 찾으면 바깥에서 한 번 더 찾기
+const loose = i => { const u = i.getAttribute("src") || ""; if (u.startsWith("images/")) i.src = u.slice(7) };
+addEventListener("error", e => { if (e.target.tagName === "IMG") loose(e.target) }, true);
+document.querySelectorAll("img").forEach(i => { if (i.complete && !i.naturalWidth) loose(i) });
 const toast = t => { $("toast").textContent = t; $("toast").hidden = false; clearTimeout(timer); timer = setTimeout(() => $("toast").hidden = true, 3200) };
 const art = i => { const src = pics.length ? pics[i % pics.length] : CONFIG.ornaments[i].image; return src ? `<img src="${esc(src)}" alt="">` : `<svg aria-hidden="true"><use href="#o${(i * 3 + (i >> 3)) % 8}"/></svg>` };
 const spots = [], rows = [1, 2, 3, 4, 4, 5, 5], ys = [14, 24, 35, 46, 57.5, 68.5, 79.5];
@@ -325,8 +337,7 @@ $("board").onclick = e => { const b = e.target.closest("button"); if (b && !b.di
 $("rand").onclick = () => { const f = []; for (let n = 1; n <= T; n++) V.taken.has(n) || f.push(n); sel = f[rnd(f.length)]; page = Math.floor((sel - 1) / 100); drawKuji() };
 $("go").onclick = async () => {
   if (busy || !sel) return; busy = true; force = !LIVE && $("force").checked; drawKuji();
-  const q = { nick: me.nick, no: sel, token: me.token }; let r = await store.draw(q);
-  if (r.error === "NET") r = await store.draw(q); // 응답만 끊긴 경우: 같은 확인코드라 처음 결과가 그대로 돌아옴
+  const r = await store.draw({ nick: me.nick, no: sel, token: me.token });
   busy = force = false;
   if (r.error) {
     if (r.error === "USED") { me.nick = null; sel = 0; save(); all(); scrollTo(0, 0); openMine(); return $("err").textContent = WHY.USED }
