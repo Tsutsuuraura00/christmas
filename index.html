@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>크리스마스 트리 쿠지</title>
+<meta name="claude:search" content="카페 크리스마스 이벤트 페이지 시안. 화면을 채운 트리에서 오너먼트를 하나 열어 덕담을 읽고, 닉네임을 적은 뒤 600장 쿠지판에서 한 장을 뽑는다. 당첨되면 당첨자 명단에 기록되고, 뽑기를 마친 사람은 메모 벽에 닉네임으로 메모를 붙인다. 크림빛 배경과 전구가 은은한 회녹색 트리, 붉은 쿠지판. 뽑기, 제비뽑기, 어드벤트 캘린더와 비슷하다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Gowun+Dodum&family=Jua&display=swap">
+<style>
+:root{color-scheme:light;--sky:#f3a59f;--sky2:#fde4d8;--snow:#fffaf7;--ink:#3b1420;--soft:#7a4a55;--berry:#b01e3a;--deep:#8a1430;--pine:#1f5f4c;--gold:#ffd66b}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--snow);color:var(--ink);font:17px/1.6 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,button,.num{font-family:Jua,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;font-weight:400}
+h1,h2{margin:0;font-size:clamp(32px,5.4vw,48px);line-height:1.1;text-wrap:balance}
+p{margin:0}
+button,input{font-size:17px;color:inherit}
+button{min-height:46px;border:0;border-radius:23px;padding:8px 22px;background:var(--berry);color:#fff;cursor:pointer}
+button:hover{background:var(--deep)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #14539a;outline-offset:2px}
+.wrap{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="tier" vector-effect="non-scaling-stroke" d="M0 0C14 26 52 56 92 74Q106 82 96 92Q84 102 70 95Q58 108 42 100Q28 112 14 103Q0 112-14 103Q-28 112-42 100Q-58 108-70 95Q-84 102-96 92Q-106 82-92 74C-52 56-14 26 0 0Z"/>
+<symbol id="bow" viewBox="0 0 80 60"><g fill="#d9565c" stroke="#7a4a3c" stroke-width="3" stroke-linejoin="round"><path d="M34 32L18 56L30 53L36 58L41 34ZM46 32L62 56L50 53L44 58L39 34Z" fill="#bf434c"/><path d="M38 26C28 8 8 4 6 12Q9 24 5 38C10 46 30 38 38 30ZM42 26C52 8 72 4 74 12Q71 24 75 38C70 46 50 38 42 30Z"/><circle cx="40" cy="28" r="8" fill="#f5cf6b"/></g><path d="M14 16Q22 18 28 24M66 16Q58 18 52 24" stroke="#f3a19c" stroke-width="3" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="spark" viewBox="0 0 40 40"><path d="M20 0Q21 19 40 20Q21 21 20 40Q19 21 0 20Q19 19 20 0Z" fill="#fff"/></symbol>
+<symbol id="o0" viewBox="0 0 64 64"><rect x="27" y="4" width="10" height="9" rx="2" fill="#d9a441"/><circle cx="32" cy="36" r="24" fill="#d8334f"/><path d="M50 20A24 24 0 0 1 14 52A28 28 0 0 0 50 20Z" fill="#9c1735"/><path d="M9 32Q20 40 32 32T55 32V40Q44 48 32 40T9 40Z" fill="#fff3e6"/><ellipse cx="23" cy="22" rx="6" ry="3.5" fill="#fff" opacity=".7" transform="rotate(-32 23 22)"/></symbol>
+<symbol id="o1" viewBox="0 0 64 64"><circle cx="32" cy="9" r="5" fill="none" stroke="#b87c1e" stroke-width="3"/><circle cx="32" cy="54" r="6" fill="#a8641a"/><path d="M32 12C17 12 15 26 14 38Q13 45 7 50H57Q51 45 50 38C49 26 47 12 32 12Z" fill="#ffcf57"/><path d="M36 12C48 14 48 27 49 38Q51 45 57 50H40Q44 30 36 12Z" fill="#e29f31"/><path d="M22 22Q20 28 20 36" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/></symbol>
+<symbol id="o2" viewBox="0 0 64 64"><path d="M32 5L40 23L60 25L45 38L50 58L32 47L14 58L19 38L4 25L24 23Z" fill="#fff0b8" stroke="#fff0b8" stroke-width="5" stroke-linejoin="round"/><path d="M32 5L40 23L60 25L45 38L50 58L32 47Z" fill="#f6c84f"/><circle cx="25" cy="32" r="2.4" fill="#6d3a1e"/><circle cx="39" cy="32" r="2.4" fill="#6d3a1e"/><path d="M28 37Q32 41 36 37" stroke="#6d3a1e" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="o3" viewBox="0 0 64 64"><path d="M20 24C18 10 46 8 46 26V48H20V40C8 42 4 32 10 28C14 26 17 30 20 33Z" fill="#5aa9d6"/><path d="M38 14C44 16 46 20 46 26V48H37Z" fill="#3480b3"/><rect x="16" y="45" width="34" height="14" rx="7" fill="#fff"/><path d="M33 23l2.600 5 5.400.800-4 3.800 1 5.400-5-2.600-5 2.600 1-5.400-4-3.800 5.400-.800Z" fill="#fff"/></symbol>
+<symbol id="o4" viewBox="0 0 64 64"><path d="M24 58V24C24 6 50 6 50 24V28" fill="none" stroke="#f9c9c6" stroke-width="13" stroke-linecap="round"/><path d="M24 58V24C24 6 50 6 50 24V28" fill="none" stroke="#d8334f" stroke-width="13" stroke-dasharray="8 9"/></symbol>
+<symbol id="o5" viewBox="0 0 64 64"><rect x="9" y="24" width="46" height="34" rx="4" fill="#f59bb0"/><path d="M42 24H55V58H42Z" fill="#dd7390"/><rect x="5" y="18" width="54" height="13" rx="4" fill="#ffc0cd"/><rect x="27" y="18" width="10" height="40" fill="#fffaf2"/><path d="M32 18C20 18 14 4 23 5C29 6 32 14 32 18C32 14 35 6 41 5C50 4 44 18 32 18Z" fill="#fffaf2" stroke="#e9cdbd" stroke-width="1.500"/></symbol>
+<symbol id="o6" viewBox="0 0 64 64"><path d="M12 28H52V58H12Z" fill="#c98148"/><path d="M40 28H52V58H40Z" fill="#a8622f"/><path d="M4 32L32 6L60 32Q56 40 50 33Q45 41 39 33Q32 41 26 33Q19 41 14 33Q8 40 4 32Z" fill="#fff"/><path d="M26 58V46A6 6 0 0 1 38 46V58Z" fill="#7a3d1d"/><circle cx="20" cy="46" r="3" fill="#e5455f"/><circle cx="45" cy="46" r="3" fill="#7cc29a"/></symbol>
+<symbol id="o7" viewBox="0 0 64 64"><circle cx="32" cy="42" r="19" fill="#fff"/><circle cx="32" cy="20" r="14" fill="#fff"/><path d="M44 27A19 19 0 0 1 20 57A24 24 0 0 0 44 27Z" fill="#cfe0ee"/><path d="M18 29Q32 38 46 29L47 35Q32 43 17 35Z" fill="#d8334f"/><path d="M38 35L47 48L40 50L33 38Z" fill="#a81c3a"/><circle cx="27" cy="19" r="2" fill="#3b1420"/><circle cx="37" cy="19" r="2" fill="#3b1420"/><path d="M31 22L43 25L31 26Z" fill="#f08a3c"/></symbol>
+</defs></svg>
+
+<style>
+#tree{position:relative;background:radial-gradient(circle at 50% 46%,#fffbe6,#fff0c4 34%,transparent 68%),linear-gradient(#f8dcae,#fbe6c6);overflow:hidden;text-align:center}
+#tree header{position:relative;z-index:3;padding:22px 16px 0}
+#tree header p{margin-top:6px}
+#hill{position:absolute;inset:auto 0 0;width:100%;height:34%}
+#stage{position:relative;z-index:2;margin:20px 0 0;width:min(106vw,104svh,1100px);height:max(640px,calc(100svh - 130px));left:50%;transform:translateX(-50%)}
+#stage>svg{position:absolute;inset:0;width:100%;height:100%}
+#top{position:absolute;left:50%;top:-14px;height:clamp(76px,11vw,104px);transform:translateX(-50%)}
+#deco>*{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
+#deco i{width:8px;height:8px;border-radius:50%;background:#fff3b0;box-shadow:0 0 0 3px #ffe88a80,0 0 12px 5px #ffe07a70}
+#deco i.big{width:10px;height:10px;box-shadow:0 0 0 7px #ffe88a70,0 0 0 12px #ffe88a30,0 0 20px 10px #ffe07a60}
+#deco b{width:14px;height:14px;border-radius:50%;border:1.5px solid #7a5140;background:radial-gradient(circle at 34% 30%,#fff 0 13%,var(--c) 17%)}
+#deco .bow{width:clamp(34px,8vw,54px);aspect-ratio:4/3}#deco .sp{width:22px;height:22px}
+.orn{position:absolute;width:clamp(58px,16vw,80px);height:clamp(58px,16vw,80px);min-height:0;padding:0;background:none;border-radius:50%;transform:translate(-50%,0);transform-origin:50% 0;animation:sway 4.500s ease-in-out infinite alternate}
+.orn:hover{background:none;scale:1.140}
+.orn svg,.orn img,#art svg,#art img{display:block;width:100%;height:100%;object-fit:contain}
+.orn.off{opacity:.5}
+.orn.mine{background:#fff6cf;box-shadow:0 0 0 7px #fff6cf;opacity:1}
+@keyframes sway{from{rotate:-5deg}to{rotate:5deg}}
+.flake{position:absolute;top:-12px;z-index:3;border-radius:50%;background:#fff;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,115svh)}}
+#mybar{position:absolute;z-index:4;inset:auto 0 18px;display:flex;justify-content:center;padding-inline:16px}
+</style>
+<p id="mode" style="padding:8px 16px;background:#3b1420;color:#fff;text-align:center;font-size:15px">테스트 모드예요. 기록이 이 브라우저에만 저장돼요.</p>
+<main>
+<section id="tree">
+  <header><h1>오너먼트를 하나 열어보세요</h1><p>한 사람당 하나, 덕담을 읽고 나면 쿠지를 뽑을 수 있어요.</p></header>
+  <svg id="hill" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90Q180 0 420 80T1000 40V300H0Z" fill="#fff3df"/><path d="M0 190Q260 90 560 170T1000 140V300H0Z" fill="#fffaf7"/></svg>
+  <div id="stage">
+    <svg viewBox="0 0 1000 1200" preserveAspectRatio="none" aria-hidden="true">
+      <ellipse cx="500" cy="1150" rx="400" ry="32" fill="#e3c295"/>
+<path d="M440 1050H560L572 1150Q500 1172 428 1150Z" fill="#a9765a" stroke="#7a5140" stroke-width="3.5"/><path d="M475 1090Q472 1125 468 1150M525 1090Q528 1125 530 1150" stroke="#8a5c46" stroke-width="4" fill="none"/>
+<use href="#tier" fill="#66877a" stroke="#7a5140" stroke-width="3.5" stroke-linejoin="round" transform="translate(500 735) scale(4.85 3.4)"/>
+<use href="#tier" fill="#3f5f55" opacity=".38" transform="translate(500 601) scale(2.5 3.3)"/><use href="#tier" fill="#6f9182" stroke="#7a5140" stroke-width="3.5" stroke-linejoin="round" transform="translate(500 575) scale(4.1 3.3)"/>
+<use href="#tier" fill="#3f5f55" opacity=".38" transform="translate(500 431) scale(1.95 3.1)"/><use href="#tier" fill="#66877a" stroke="#7a5140" stroke-width="3.5" stroke-linejoin="round" transform="translate(500 405) scale(3.3 3.1)"/>
+<use href="#tier" fill="#3f5f55" opacity=".38" transform="translate(500 261) scale(1.35 2.8)"/><use href="#tier" fill="#6f9182" stroke="#7a5140" stroke-width="3.5" stroke-linejoin="round" transform="translate(500 235) scale(2.45 2.8)"/>
+<use href="#tier" fill="#3f5f55" opacity=".38" transform="translate(500 106) scale(.8 2.4)"/><use href="#tier" fill="#789b8b" stroke="#7a5140" stroke-width="3.5" stroke-linejoin="round" transform="translate(500 80) scale(1.6 2.4)"/>
+</svg>
+    <img id="top" src="images/star.png" alt="">
+    <div id="deco" aria-hidden="true"></div>
+    <div id="orns"></div>
+  </div>
+  <div id="mybar" hidden><button id="again">내 덕담 다시 보기</button></div>
+</section>
+
+<style>
+#kuji{background:var(--berry);color:#fff;padding-block:32px 48px}
+#kuji .head{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+#left{font-size:20px}#left .num{font-size:44px;line-height:1;color:var(--gold)}
+#tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 12px}
+#tabs button{background:var(--deep);padding-inline:14px;min-height:44px;border-radius:12px;flex:1 0 88px}
+#tabs [aria-pressed=true]{background:#fff;color:var(--deep)}
+#board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(3px,.8vw,9px);background:var(--deep);padding:clamp(8px,1.600vw,18px);border-radius:14px}
+#board button{min-height:46px;padding:0;border-radius:5px;font-size:clamp(13px,1.900vw,19px);color:var(--deep);background:linear-gradient(#ffd3cb 0 9px,#fff6ec 9px)}
+#board button:hover:enabled{background:var(--gold)}
+#board [aria-pressed=true]{background:var(--gold);box-shadow:0 0 0 3px #fff}
+#board button.gone{background:none;border:1.500px dashed #c9647a;color:#e59aaa;opacity:1}
+#pick{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:14px 0;background:var(--berry)}
+#pick button{background:#fff;color:var(--deep)}#pick button:hover{background:var(--gold)}
+#go:enabled{background:var(--gold)}
+#mine{margin-top:22px;padding:22px;border-radius:14px;background:#fff6ec;color:var(--ink);text-align:center;font-size:19px}
+</style>
+<section id="kuji" hidden><div class="wrap">
+  <div class="head"><div><h2 id="ask"><span id="who"></span>님, 한&nbsp;장 골라주세요</h2><h2 id="told" hidden><span id="who2"></span>님의 쿠지 결과</h2></div><p id="left">남은 쿠지 <span class="num" id="n"></span> / <span id="tot"></span>장</p></div>
+  <div id="mine" hidden></div>
+  <div id="tabs" aria-label="쿠지 번호 구간"></div>
+  <div id="board" aria-label="쿠지판"></div>
+  <div id="pick"><button id="rand">아무거나 골라줘</button><button id="go" disabled>번호를 골라주세요</button></div>
+</div></section>
+
+<style>
+#win{background:var(--snow);padding-block:44px 52px}
+#win .wrap>p{margin:8px 0 20px;color:var(--soft)}
+#list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 16px}
+#list li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.pics{position:relative;width:100%;aspect-ratio:1;border-radius:18px;background:#fdeeda;margin-bottom:6px}
+.pics img{position:absolute;left:7%;top:7%;width:86%;height:86%;object-fit:contain}
+.pics img:not(:only-child){width:46%;left:3%}.pics img:last-child:not(:only-child){left:51%}
+#list b{font:400 22px/1.2 Jua,sans-serif;color:var(--berry)}
+#list li>span{line-height:1.4}
+#list li>span:last-child{margin-top:auto;padding:4px 0;font-size:15px;color:var(--soft)}
+#list .got .pics{background:var(--gold)}
+#list .got>span:last-child{font:400 18px/1.4 Jua,sans-serif;color:#fff;background:var(--pine);padding:4px 14px;border-radius:16px}
+@media(max-width:760px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#test{background:#fde4d8;padding-block:18px 26px}
+#test summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-family:Jua,sans-serif}
+#test .row{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}
+#test button{background:#fff;color:var(--ink)}#test button:hover{background:#ffd3cb}
+#test label{display:flex;gap:10px;align-items:center;min-height:44px}#test [type=checkbox]{width:22px;height:22px;accent-color:var(--berry)}
+</style>
+<section id="win"><div class="wrap"><h2>당첨자 명단</h2><p>600장 중 10장이 당첨이에요. 당첨되면 상품 아래에 닉네임이 바로 올라가요.</p><ol id="list"></ol></div></section>
+
+<style>
+#wall{background:#d8a878 radial-gradient(#c8946280 1.5px,transparent 2px) 0 0/18px 18px;padding-block:44px 60px}
+#wall .wrap>p{margin:8px 0 26px}
+.note{position:relative;padding:30px 16px 14px;min-height:176px;display:flex;flex-direction:column;gap:10px;background:var(--p);box-shadow:0 10px 14px -8px #5b341899;font:700 21px/1.3 Gaegu,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.note::before{content:"";position:absolute;left:50%;top:-11px;width:74px;height:24px;transform:translateX(-50%) rotate(-3deg);background:#fffdf2b8}
+.note p{white-space:pre-wrap;flex:1}
+.note strong{text-align:end;font-size:19px;color:var(--deep)}
+#notes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:34px 20px;align-items:start}
+#notes .note:nth-child(4n+1){transform:rotate(-2.5deg)}#notes .note:nth-child(4n+2){transform:translateY(8px) rotate(1.8deg)}#notes .note:nth-child(4n+3){transform:rotate(-1deg)}#notes .note:nth-child(4n){transform:translateY(6px) rotate(2.6deg)}
+#mf{max-width:440px;margin:0 auto 48px}
+#memo{width:100%;min-height:118px;resize:none;border:0;border-bottom:2px dashed #3b142040;background:none;font:inherit;color:inherit;padding:4px}
+#colors{display:flex;gap:4px;border:0;margin:0;padding:0}
+#colors label{width:44px;height:44px;display:grid;place-items:center;cursor:pointer}
+#colors input{appearance:none;width:32px;height:32px;margin:0;border-radius:50%;background:var(--p);border:2px solid #7a5140}
+#colors input:checked{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--berry)}
+#mf .foot{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#lock{max-width:440px;margin:0 auto 48px;min-height:0;text-align:center;--p:#fff6dc}
+#edit{align-self:end;min-height:44px;background:none;color:var(--deep);text-decoration:underline;padding:0 6px}
+#more{display:block;margin:44px auto 0}
+</style>
+<section id="wall"><div class="wrap"><h2>한마디 메모 벽</h2><p>쿠지를 뽑은 분은 누구나 닉네임으로 메모를 한 장 붙일 수 있어요.</p>
+  <div class="note" id="lock"><p>쿠지를 뽑고 나면 여기에 메모를 쓸 수 있어요.</p></div>
+  <form class="note" id="mf" hidden><label for="memo">하고 싶은 말을 적어주세요</label><textarea id="memo" maxlength="100" placeholder="메리 크리스마스!"></textarea>
+    <div class="foot"><fieldset id="colors" aria-label="메모지 색"></fieldset><span id="cnt"></span></div>
+    <div class="foot"><strong id="mnick"></strong><button id="stick">벽에 붙이기</button></div></form>
+  <ul id="notes"></ul><p id="none">아직 붙은 메모가 없어요. 첫 메모를 남겨보세요.</p><button id="more">메모 더 보기</button>
+</div></section>
+
+<section id="test"><div class="wrap"><details>
+  <summary>운영자 테스트 도구 (구글 시트를 연결하면 사라져요)</summary>
+  <div class="row"><button id="newme">다른 사람으로 다시 참여</button><button id="crowd">50명 참여시키기</button><button id="reset">전체 초기화</button></div>
+  <label for="force"><input type="checkbox" id="force">다음 쿠지는 무조건 당첨</label>
+  <label for="imgs" style="flex-wrap:wrap">오너먼트 이미지 바꿔보기 (여러 장 선택 가능) <input type="file" id="imgs" accept="image/*" multiple></label>
+  <p>고른 이미지는 새로고침하면 원래대로 돌아가요. 참여 기록은 지금 이 브라우저에만 저장돼요.</p>
+</details></div></section>
+</main>
+
+<style>
+dialog{border:0;padding:0;background:none;color:var(--ink);width:min(440px,calc(100vw - 28px));max-height:calc(100dvh - 20px);margin:auto;text-align:center}
+dialog::backdrop{background:#4a1024cc}
+.card{position:relative;background:#fff8ef;border-radius:26px;padding:24px 24px 26px}
+.x{position:absolute;right:10px;top:10px;width:46px;padding:0;background:none;color:var(--soft);font-size:26px}.x:hover{background:#f7e3da}
+#art{width:170px;height:170px;margin:0 auto 14px;animation:pop .6s cubic-bezier(.2,1.600,.4,1)}
+@keyframes pop{from{scale:.2;rotate:-40deg}}
+#msg{font:400 25px/1.420 Jua,sans-serif;text-wrap:balance;white-space:pre-line}
+#nf{margin-top:20px;padding-top:18px;border-top:2px dashed #eac9bd;display:grid;gap:10px;text-align:start}
+#nick{width:100%;height:50px;border:2px solid #d9a79c;border-radius:12px;padding:0 14px;background:#fff;font-family:inherit}
+#err{color:var(--berry);min-height:1.600em;font-size:15px}
+#ticket{position:relative;overflow:hidden;border-radius:16px;height:min(420px,68dvh);margin-bottom:16px;background:#fff8ef}
+#inside,#cover{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;padding:20px;gap:6px}
+#inside b{font:400 52px/1.100 Jua,sans-serif;color:var(--berry)}
+#inside.hit{background:var(--gold)}#inside{grid-template-columns:100%}#inside .pics{background:none;aspect-ratio:auto;height:min(210px,30dvh)}#inside span{text-wrap:balance}
+#cover{background:linear-gradient(#ffd3cb 0 46px,#d8334f 46px);color:#fff;transition:transform .9s cubic-bezier(.5,0,.8,.4);transform-origin:0 100%}
+#cover .num{font-size:70px;line-height:1.100}
+#cover::after{content:"";position:absolute;left:0;right:0;top:45px;border-top:3px dashed #fff}
+.torn #cover{transform:translate(-115%,30%) rotate(-28deg)}
+#tk button{background:#fff;color:var(--deep);width:100%}
+#toast{position:fixed;z-index:9;left:50%;top:18px;translate:-50% 0;background:var(--ink);color:#fff;padding:12px 20px;border-radius:22px;width:max-content;max-width:calc(100vw - 32px)}
+</style>
+<dialog id="od" aria-labelledby="msg"><div class="card"><button class="x" id="ox" aria-label="닫기">×</button><div id="art"></div><p id="msg"></p>
+<form id="nf"><label for="nick">카페 닉네임</label><input id="nick" maxlength="20" autocomplete="off" placeholder="카페에서 쓰는 닉네임 그대로"><p id="err" role="alert"></p><button id="next">쿠지 뽑으러 가기</button></form></div></dialog>
+<dialog id="tk" aria-label="쿠지 결과"><div id="ticket"><div id="inside" aria-live="polite"></div><div id="cover"><span>크리스마스 쿠지</span><span class="num" id="cno"></span></div></div><button id="tear">쿠지 뜯기</button></dialog>
+<div id="load" role="alert" hidden style="position:fixed;z-index:8;inset:auto 16px 16px;max-width:460px;margin:auto;padding:16px;border-radius:18px;background:#3b1420;color:#fff;text-align:center"><p style="margin-bottom:10px">이벤트 기록을 가져오지 못했어요.</p><button id="retry">다시 시도</button></div>
+<div id="toast" role="status" hidden></div>
+
+<script src="config.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id), KEY = "xmas-kuji-v2", LIVE = !!API_URL, esc = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const norm = s => s.normalize("NFC").trim().replace(/\s+/g, " "), same = (a, b) => a.toLowerCase() === b.toLowerCase(), rnd = n => Math.floor(Math.random() * n);
+const T = CONFIG.totalTickets, prize = g => CONFIG.prizes.find(p => p.grade === g) || { grade: g, name: "" };
+const read = k => { try { return JSON.parse(localStorage.getItem(k)) } catch {} }, write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch {} };
+const newToken = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join("");
+
+/* ───────── 저장소 1: 구글 시트 ───────── */
+const call = async q => {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 30000);
+  try { return await (await fetch(API_URL, { method: "POST", body: JSON.stringify(q), signal: c.signal })).json() } catch { return { error: "NET" } } finally { clearTimeout(t) }
+};
+const sheet = { state: () => call({ a: "state" }), check: q => call({ a: "check", ...q }), draw: q => call({ a: "draw", ...q }), memo: q => call({ a: "memo", ...q }) };
+
+/* ───────── 저장소 2: 테스트 모드 (이 브라우저에만 저장) ───────── */
+const fresh = () => { const w = {}; CONFIG.prizes.forEach(p => { for (let k = 0; k < p.count; k++) { let n; do n = 1 + rnd(T); while (n in w); w[n] = p.grade } }); return { round: newToken(), w, draws: [], memos: [] } };
+let D = LIVE ? null : read(KEY + "-demo") || fresh(), force = false;
+const keep = () => write(KEY + "-demo", D);
+const demo = {
+  state: async () => ({ round: D.round, taken: D.draws.map(d => d.no), wins: D.draws.filter(d => d.grade).map(d => ({ grade: d.grade, nick: d.nick })), memos: D.memos.map(m => ({ ...m })) }),
+  check: async q => D.draws.some(d => same(d.nick, q.nick) && d.token !== q.token) ? { error: "USED" } : { ok: true },
+  draw: async q => {
+    if (D.draws.some(d => same(d.nick, q.nick))) return { error: "USED" };
+    if (D.draws.some(d => d.no === q.no)) return { error: "TAKEN" };
+    if (force && !D.w[q.no]) { const n = Object.keys(D.w).find(n => !D.draws.some(d => d.no === +n)); if (n) { D.w[q.no] = D.w[n]; delete D.w[n] } }
+    const d = { no: q.no, nick: q.nick, token: q.token, grade: D.w[q.no] || null }; D.draws.push(d); keep(); return d;
+  },
+  memo: async q => {
+    const d = D.draws.find(d => d.token === q.token); if (!d) return { error: "NODRAW" };
+    const m = D.memos.find(m => same(m.nick, d.nick)); if (m) Object.assign(m, { text: q.text, color: q.color }); else D.memos.push({ nick: d.nick, text: q.text, color: q.color, t: Date.now() });
+    keep(); return { ok: true };
+  }
+};
+const store = LIVE ? sheet : demo;
+const WHY = { USED: "이미 쿠지를 뽑은 닉네임이에요.", TAKEN: "방금 다른 분이 뽑은 번호예요. 다른 번호를 골라주세요.", BUSY: "지금 참여하는 분이 많아요. 잠시 후 다시 눌러주세요.", NICK: "카페 닉네임을 적어주세요.", NODRAW: "쿠지를 뽑은 뒤에 메모를 쓸 수 있어요.", TEXT: "하고 싶은 말을 적어주세요." };
+const why = e => WHY[e] || "연결이 불안정해요. 잠시 후 다시 눌러주세요.";
+
+/* ───────── 상태: V 는 모두의 기록, me 는 내 진행 상황 ───────── */
+let V = null, me = read(KEY + "-me") || {}, pics = [], page = 0, sel = 0, timer, busy = false, last = "", shown = 40, editing = false;
+if (me.orn >= CONFIG.ornaments.length) me = {};
+const save = () => write(KEY + "-me", me);
+async function refresh() {
+  const s = await store.state();
+  if (s.error || !Array.isArray(s.taken)) { $("load").hidden = !!V; return }
+  $("load").hidden = true;
+  if (me.round && me.round !== s.round) { me = {}; editing = false; sel = 0; $("memo").value = "" }
+  me.round = s.round; save();
+  if (me.no) {
+    if (!s.taken.includes(me.no)) s.taken.push(me.no);
+    if (me.grade && !s.wins.some(w => w.grade === me.grade && same(w.nick, me.nick))) s.wins.push({ grade: me.grade, nick: me.nick });
+    if (me.sent && Date.now() - me.sent.at < 60000) { const m = s.memos.find(m => same(m.nick, me.nick)); if (m) Object.assign(m, { text: me.sent.text, color: me.sent.color }); else s.memos.push({ nick: me.nick, t: me.sent.at, text: me.sent.text, color: me.sent.color }) }
+  }
+  const j = JSON.stringify(s); if (j === last) return; last = j;
+  V = { ...s, taken: new Set(s.taken) };
+  if (sel && V.taken.has(sel) && !me.no && !busy) { sel = 0; toast("고르신 번호를 방금 다른 분이 뽑았어요.") }
+  const f = document.activeElement?.dataset?.n; all(); if (f) $("board").querySelector(`[data-n="${f}"]`)?.focus({ preventScroll: true });
+}
+
+/* ───────── 화면 ───────── */
+const toast = t => { $("toast").textContent = t; $("toast").hidden = false; clearTimeout(timer); timer = setTimeout(() => $("toast").hidden = true, 3200) };
+const art = i => { const src = pics.length ? pics[i % pics.length] : CONFIG.ornaments[i].image; return src ? `<img src="${esc(src)}" alt="">` : `<svg aria-hidden="true"><use href="#o${(i * 3 + (i >> 3)) % 8}"/></svg>` };
+const spots = [], rows = [1, 2, 3, 4, 4, 5, 5], ys = [14, 24, 35, 46, 57.5, 68.5, 79.5];
+for (let r = 5, over = 24 - CONFIG.ornaments.length; over > 0; over--, r = r > 1 ? r - 1 : 6) rows[r]--;
+rows.forEach((n, r) => { const half = (ys[r] - 3) * .465; for (let k = 0; k < n; k++) spots.push([50 + (n > 1 ? (k / (n - 1) * 2 - 1) * half * .9 : 0), ys[r] + (k % 2 ? 1.5 : -1)]) });
+
+/* 전구 줄, 리본, 작은 구슬, 별빛 (누르는 오너먼트가 아닌 장식) */
+$("deco").innerHTML = [[395,296,510,345,586,246,9],[310,478,500,560,672,424,15],[225,668,460,765,735,612,20],[145,858,470,955,798,796,25],[80,1030,500,1115,866,970,30]].map(([a, b, c, d, e, f, n], r) => Array.from({ length: n }, (_, i) => { const t = i / (n - 1), u = 1 - t; return `<i class="${(i + r) % 5 === 2 ? "big" : ""}" style="left:${(u * u * a + 2 * u * t * c + t * t * e) / 10}%;top:${(u * u * b + 2 * u * t * d + t * t * f) / 12}%"></i>` }).join("")).join("")
+  + [[29, 37.8], [77, 53.8], [15, 69], [88, 84]].map(([x, y]) => `<svg class="bow" style="left:${x}%;top:${y}%"><use href="#bow"/></svg>`).join("")
+  + [[55, 28, 0], [42, 44.5, 1], [62, 57, 0], [33, 56, 1], [17, 81.5, 0], [70, 69, 1], [45, 81, 0], [57, 92, 1], [28, 91, 0]].map(([x, y, c]) => `<b style="left:${x}%;top:${y}%;--c:${c ? "#5877a8" : "#d9565c"}"></b>`).join("")
+  + [[30, 25], [72, 30], [20, 45], [82, 55], [50, 40], [9, 68], [94, 70], [38, 70]].map(([x, y]) => `<svg class="sp" style="left:${x}%;top:${y}%"><use href="#spark"/></svg>`).join("");
+
+function drawTree() {
+  $("orns").innerHTML = CONFIG.ornaments.slice(0, spots.length).map((o, i) => `<button class="orn ${me.orn == null ? "" : me.orn === i ? "mine" : "off"}" data-i="${i}" aria-label="오너먼트 ${i + 1}" style="left:${spots[i][0]}%;top:${spots[i][1]}%;animation-delay:-${i * .7 % 5}s">${art(i)}</button>`).join("");
+  $("mybar").hidden = me.orn == null;
+}
+function drawKuji() {
+  const on = !!me.nick, done = !!me.no, left = V ? T - V.taken.size : null;
+  $("tree").hidden = on; $("kuji").hidden = !on; $("ask").hidden = done; $("told").hidden = !done;
+  $("who").textContent = $("who2").textContent = me.nick || ""; $("n").textContent = left ?? "…"; $("tot").textContent = T;
+  $("mine").hidden = !done && left !== 0; $("pick").hidden = done || !left;
+  $("mine").textContent = done ? `${me.no}번 쿠지 결과: ${me.grade ? me.grade + " " + prize(me.grade).name + " 당첨!" : "꽝! 함께해 주셔서 고마워요."}` : "준비한 쿠지가 모두 소진됐어요.";
+  if (done && V && !myMemo()) { const b = document.createElement("button"); b.textContent = "메모 남기러 가기"; b.style.cssText = "display:block;margin:12px auto 0"; b.onclick = () => $("wall").scrollIntoView({ behavior: "smooth" }); $("mine").append(b) }
+  $("tabs").innerHTML = Array.from({ length: Math.ceil(T / 100) }, (_, i) => `<button data-p="${i}" aria-pressed="${i === page}">${i * 100 + 1}~${Math.min(T, i * 100 + 100)}</button>`).join("");
+  $("board").innerHTML = V ? Array.from({ length: Math.min(100, T - page * 100) }, (_, i) => { const n = page * 100 + i + 1, g = V.taken.has(n); return `<button data-n="${n}" class="${g ? "gone" : ""}" aria-pressed="${n === sel}" ${g || done || busy ? "disabled" : ""}>${n}</button>` }).join("") : '<p style="grid-column:1/-1;text-align:center;padding:40px 0">쿠지판을 가져오는 중이에요.</p>';
+  $("rand").disabled = busy; $("go").disabled = !sel || busy; $("go").textContent = busy ? "뽑는 중이에요…" : sel ? sel + "번 쿠지 뽑기" : "번호를 골라주세요";
+}
+const shots = p => `<div class="pics">${(p.images || []).map(u => `<img src="${esc(u)}" alt="">`).join("")}</div>`;
+function drawWin() {
+  const by = {}; V?.wins.forEach(w => (by[w.grade] ??= []).push(w.nick));
+  $("list").innerHTML = CONFIG.prizes.flatMap(p => Array.from({ length: p.count }, (_, k) => { const w = by[p.grade]?.[k]; return `<li class="${w ? "got" : ""}">${shots(p)}<b>${esc(p.grade)}</b><span>${esc(p.name)}</span><span>${w ? esc(w) : V ? "아직 안 나왔어요" : "…"}</span></li>` })).join("");
+}
+const papers = ["#fff1a8", "#ffd0d6", "#cdeccf", "#cfe6fa", "#fff8ea"];
+$("colors").innerHTML = papers.map((c, i) => `<label style="--p:${c}"><input type="radio" name="paper" id="paper${i}" value="${i}" aria-label="${["노랑", "분홍", "연두", "하늘", "크림"][i]}" ${i ? "" : "checked"}></label>`).join("");
+const tint = () => { $("mf").style.setProperty("--p", papers[$("mf").paper.value]); $("cnt").textContent = $("memo").value.length + "/100" };
+const myMemo = () => me.no && V?.memos.find(m => same(m.nick, me.nick));
+function drawWall() {
+  const mine = myMemo(), key = m => m === mine ? Infinity : m.t, list = [...(V?.memos || [])].sort((a, b) => key(b) - key(a));
+  $("lock").hidden = !!me.no; $("mf").hidden = !me.no || !V || (!!mine && !editing); $("mnick").textContent = me.nick || ""; $("none").hidden = !V || list.length > 0; $("more").hidden = list.length <= shown;
+  $("notes").innerHTML = list.slice(0, shown).map(m => `<li class="note" style="--p:${papers[m.color] || papers[0]}"><p>${esc(m.text)}</p><strong>${esc(m.nick)}</strong>${m === mine && !editing ? '<button id="edit">내 메모 고치기</button>' : ""}</li>`).join("");
+  tint();
+}
+const all = () => { drawTree(); drawKuji(); drawWin(); drawWall() };
+
+/* ───────── 동작 ───────── */
+const openMine = () => { $("art").innerHTML = art(me.orn); $("msg").textContent = CONFIG.ornaments[me.orn].text; $("nick").value = me.draft || ""; $("err").textContent = ""; if (!$("od").open) $("od").showModal() };
+$("orns").onclick = e => {
+  const b = e.target.closest(".orn"); if (!b) return; const i = +b.dataset.i;
+  if (me.orn != null && me.orn !== i) return toast("오너먼트는 한 사람당 하나만 열 수 있어요.");
+  if (me.orn == null) { me.orn = i; save(); drawTree() }
+  openMine();
+};
+$("again").onclick = openMine; $("ox").onclick = () => $("od").close();
+$("nick").oninput = e => { me.draft = e.target.value; save() };
+$("nf").onsubmit = async e => {
+  e.preventDefault(); if ($("next").disabled) return; const v = norm($("nick").value);
+  if (!v) return $("err").textContent = WHY.NICK;
+  me.token ??= newToken(); save(); $("err").textContent = ""; $("next").disabled = true; $("next").textContent = "확인하는 중이에요…";
+  const r = await store.check({ nick: v, token: me.token });
+  $("next").disabled = false; $("next").textContent = "쿠지 뽑으러 가기";
+  if (r.error) return $("err").textContent = why(r.error);
+  me.nick = v; save(); $("od").close(); all(); scrollTo(0, 0);
+};
+$("tabs").onclick = e => { const b = e.target.closest("button"); if (b) { page = +b.dataset.p; drawKuji(); $("tabs").children[page].focus() } };
+$("board").onclick = e => { const b = e.target.closest("button"); if (b && !b.disabled) { sel = +b.dataset.n; drawKuji(); $("board").querySelector(`[data-n="${sel}"]`).focus({ preventScroll: true }) } };
+$("rand").onclick = () => { const f = []; for (let n = 1; n <= T; n++) V.taken.has(n) || f.push(n); sel = f[rnd(f.length)]; page = Math.floor((sel - 1) / 100); drawKuji() };
+$("go").onclick = async () => {
+  if (busy || !sel) return; busy = true; force = !LIVE && $("force").checked; drawKuji();
+  const q = { nick: me.nick, no: sel, token: me.token }; let r = await store.draw(q);
+  if (r.error === "NET") r = await store.draw(q); // 응답만 끊긴 경우: 같은 확인코드라 처음 결과가 그대로 돌아옴
+  busy = force = false;
+  if (r.error) {
+    if (r.error === "USED") { me.nick = null; sel = 0; save(); all(); scrollTo(0, 0); openMine(); return $("err").textContent = WHY.USED }
+    if (r.error === "TAKEN") sel = 0;
+    toast(why(r.error)); drawKuji(); return refresh();
+  }
+  Object.assign(me, { no: r.no, nick: r.nick, grade: r.grade }); save(); sel = 0; $("force").checked = false; drawKuji();
+  $("cno").textContent = me.no; $("ticket").className = ""; $("inside").className = ""; $("inside").innerHTML = ""; $("tear").textContent = "쿠지 뜯기"; $("mine").hidden = true; $("tk").showModal();
+};
+$("tear").onclick = () => {
+  if ($("ticket").className) return $("tk").close();
+  const p = me.grade && prize(me.grade);
+  $("inside").className = p ? "hit" : "";
+  $("inside").innerHTML = p ? `${shots(p)}<b>${esc(p.grade)} 당첨!</b><span>${esc(p.name)}</span><span>${esc(me.nick)}님, 축하해요</span>` : `<b>꽝</b><span>아쉽지만 새해 복은 당첨이에요.</span>`;
+  $("ticket").className = "torn"; $("tear").textContent = p ? "당첨자 명단 보기" : "메모 남기러 가기";
+};
+$("tk").onclose = () => { const torn = $("ticket").className; all(); refresh().then(() => { if (torn) $(me.grade ? "win" : "wall").scrollIntoView({ behavior: "smooth" }) }) };
+$("mf").oninput = () => { me.memo = $("memo").value; save(); tint() };
+$("mf").onsubmit = async e => {
+  e.preventDefault(); if ($("stick").disabled) return; const text = $("memo").value.trim(), color = +$("mf").paper.value; if (!text) { toast(WHY.TEXT); return $("memo").focus() }
+  $("stick").disabled = true; $("stick").textContent = "붙이는 중이에요…";
+  const r = await store.memo({ token: me.token, text, color }); $("stick").disabled = false; $("stick").textContent = "벽에 붙이기";
+  if (r.error) return toast(why(r.error));
+  editing = false; me.memo = ""; me.sent = { text, color, at: Date.now() }; save(); $("memo").value = ""; last = "";
+  await refresh(); drawWall(); toast("메모를 벽에 붙였어요."); $("notes").scrollIntoView({ block: "start", behavior: "smooth" });
+};
+$("notes").onclick = e => { if (e.target.id !== "edit") return; const m = myMemo(); editing = true; $("memo").value = m.text; $("mf").paper.value = m.color; drawWall(); $("memo").focus() };
+$("more").onclick = () => { shown += 40; drawWall() };
+$("retry").onclick = () => { $("load").hidden = true; refresh() };
+addEventListener("claude:export", e => e.detail.setRows("#notes", (V?.memos || []).map(m => ({ "닉네임": m.nick, "메모": m.text }))));
+
+/* ───────── 테스트 도구: 구글 시트가 연결되면 자동으로 사라짐 ───────── */
+$("test").hidden = $("mode").hidden = LIVE;
+if (!LIVE) {
+  keep();
+  const again = async () => { me = {}; editing = false; sel = 0; last = ""; $("memo").value = ""; save(); await refresh(); scrollTo(0, 0) };
+  $("newme").onclick = again;
+  $("reset").onclick = () => { D = fresh(); page = 0; keep(); again() };
+  $("crowd").onclick = async () => {
+    const f = []; for (let n = 1; n <= T; n++) D.draws.some(d => d.no === n) || f.push(n);
+    let k = D.draws.length, c = 0;
+    while (c < 50 && f.length) {
+      const token = newToken(); let nick; do nick = "테스트" + ++k; while (D.draws.some(d => same(d.nick, nick)));
+      await demo.draw({ nick, token, no: f.splice(rnd(f.length), 1)[0] });
+      if (c % 5 === 0) await demo.memo({ token, color: rnd(5), text: ["테스트 메모예요. 모두 메리 크리스마스!", "꽝이어도 즐거웠어요", "새해에는 좋은 일만 가득하길 바라요. 내년에도 잘 부탁드려요!", "A상 당첨되신 분 부러워요"][rnd(4)] });
+      c++;
+    }
+    await refresh(); toast(c ? `${c}명이 쿠지를 뽑았어요.` : "남은 쿠지가 없어요.");
+  };
+  $("imgs").onchange = e => { pics.forEach(URL.revokeObjectURL); pics = [...e.target.files].map(f => URL.createObjectURL(f)); drawTree(); if (pics.length) toast("오너먼트 이미지를 바꿨어요.") };
+}
+
+$("memo").value = me.memo || "";
+for (let i = 0; i < 22; i++) { const f = document.createElement("i"), z = 4 + i % 4 * 2; f.className = "flake"; f.style.cssText = `left:${i * 37 % 100}%;width:${z}px;height:${z}px;animation-duration:${9 + i % 5 * 2}s;animation-delay:-${i * 1.7}s`; $("tree").append(f) }
+all(); refresh();
+if (LIVE) { const tick = () => document.hidden || busy || $("tk").open || refresh(); setInterval(tick, 45000); document.addEventListener("visibilitychange", tick) }
+}
+</script>
+</body>
+</html>
