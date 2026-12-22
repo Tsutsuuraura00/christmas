@@ -103,6 +103,7 @@ button:disabled{opacity:.45;cursor:default}
 </style>
 <section id="kuji" hidden><div class="wrap">
   <div class="head"><div><h2 id="ask"><span id="who"></span>님, 한&nbsp;장 골라주세요</h2><h2 id="told" hidden><span id="who2"></span>님의 쿠지 결과</h2></div><p id="left">남은 쿠지 <span class="num" id="n"></span> / <span id="tot"></span>장</p></div>
+  <button id="say2" style="margin-top:14px;background:#fff6ec;color:var(--deep)">내 덕담 다시 보기</button>
   <div id="mine" hidden></div>
   <div id="tabs" aria-label="쿠지 번호 구간"></div>
   <div id="board" aria-label="쿠지판"></div>
@@ -312,7 +313,7 @@ $("deco").innerHTML = [[395,296,510,345,586,246,9],[310,478,500,560,672,424,15],
 
 function drawTree() {
   $("orns").innerHTML = CONFIG.ornaments.slice(0, spots.length).map((o, i) => `<button class="orn ${me.orn == null ? "" : me.orn === i ? "mine" : "off"}" data-i="${i}" aria-label="오너먼트 ${i + 1}" style="left:${spots[i][0]}%;top:${spots[i][1]}%;animation-delay:-${i * .7 % 5}s">${art(i)}</button>`).join("");
-  $("mybar").hidden = me.orn == null || soon();
+  $("mybar").hidden = me.orn == null || soon(); $("say2").hidden = me.orn == null;
 }
 function drawKuji() {
   const on = !!me.nick && !soon(), done = !!me.no, left = V ? T - V.taken.size : null;
@@ -344,14 +345,14 @@ function drawWall() {
 const all = () => { drawTree(); drawKuji(); drawWin(); drawWall() };
 
 /* ───────── 동작 ───────── */
-const openMine = () => { $("art").innerHTML = art(me.orn); $("msg").textContent = me.say || CONFIG.ornaments[me.orn].text; $("nick").value = me.draft || ""; $("err").textContent = ""; if (!$("od").open) $("od").showModal() };
+const openMine = () => { $("art").innerHTML = art(me.orn); $("nf").hidden = !!me.nick; $("msg").textContent = me.say || CONFIG.ornaments[me.orn].text; $("nick").value = me.draft || ""; $("err").textContent = ""; if (!$("od").open) $("od").showModal() };
 $("orns").onclick = e => {
   const b = e.target.closest(".orn"); if (!b) return; if (soon()) return toast(`${openText}에 열려요. 조금만 기다려주세요!`); const i = +b.dataset.i;
   if (me.orn != null && me.orn !== i) return toast("오너먼트는 한 사람당 하나만 열 수 있어요.");
   if (me.orn == null) { me.orn = i; me.say = typeof MESSAGES === "object" && MESSAGES.length ? MESSAGES[rnd(MESSAGES.length)] : CONFIG.ornaments[i].text; save(); drawTree() }
   openMine();
 };
-$("again").onclick = openMine; $("ox").onclick = () => $("od").close();
+$("again").onclick = $("say2").onclick = openMine; $("ox").onclick = () => $("od").close();
 $("nick").oninput = e => { me.draft = e.target.value; save() };
 $("nf").onsubmit = async e => {
   e.preventDefault(); if ($("next").disabled) return; const v = norm($("nick").value);
