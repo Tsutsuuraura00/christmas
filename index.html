@@ -259,7 +259,7 @@ const demo = {
   ship: async () => ({ ok: true }) // 테스트 모드에서는 개인정보를 저장하지 않음
 };
 const store = LIVE ? sheet : demo;
-const WHY = { USED: "이미 쿠지를 뽑은 닉네임이에요.", TAKEN: "방금 다른 분이 뽑은 번호예요. 다른 번호를 골라주세요.", BUSY: "지금 참여하는 분이 많아요. 잠시 후 다시 눌러주세요.", NICK: "카페 닉네임을 적어주세요.", NODRAW: "쿠지를 뽑은 뒤에 메모를 쓸 수 있어요.", TEXT: "하고 싶은 말을 적어주세요.", NOWIN: "당첨자만 보낼 수 있어요. 카페 운영진에게 알려주세요.", SHIP: "빠지거나 잘못 적은 칸이 없는지 확인해주세요." };
+const WHY = { USED: "이미 쿠지를 뽑은 닉네임이에요.", TAKEN: "방금 다른 분이 뽑은 번호예요. 다른 번호를 골라주세요.", BUSY: "지금 참여하는 분이 많아요. 잠시 후 다시 눌러주세요.", NICK: "카페 닉네임을 적어주세요.", NOMEMBER: "회원 명단에 없는 닉네임이에요. 카페 닉네임을 그대로 적었는지 확인해주세요. 새로 가입했거나 닉네임을 바꿨다면 운영진에게 알려주세요.", NODRAW: "쿠지를 뽑은 뒤에 메모를 쓸 수 있어요.", TEXT: "하고 싶은 말을 적어주세요.", NOWIN: "당첨자만 보낼 수 있어요. 카페 운영진에게 알려주세요.", SHIP: "빠지거나 잘못 적은 칸이 없는지 확인해주세요." };
 const why = e => WHY[e] || "연결이 불안정해요. 잠시 후 다시 눌러주세요.";
 
 /* ───────── 상태: V 는 모두의 기록, me 는 내 진행 상황 ───────── */
@@ -371,7 +371,7 @@ $("go").onclick = async () => {
   const r = await store.draw({ nick: me.nick, no: sel, token: me.token });
   busy = force = false;
   if (r.error) {
-    if (r.error === "USED") { me.nick = null; sel = 0; save(); all(); scrollTo(0, 0); openMine(); return $("err").textContent = WHY.USED }
+    if (r.error === "USED" || r.error === "NOMEMBER") { me.nick = null; sel = 0; save(); all(); scrollTo(0, 0); openMine(); return $("err").textContent = WHY[r.error] }
     if (r.error === "TAKEN") sel = 0;
     toast(why(r.error)); drawKuji(); return refresh();
   }
