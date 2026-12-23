@@ -192,7 +192,8 @@ dialog::backdrop{background:#4a1024cc}
 #toast{position:fixed;z-index:9;left:50%;top:18px;translate:-50% 0;background:var(--ink);color:#fff;padding:12px 20px;border-radius:22px;width:max-content;max-width:calc(100vw - 32px)}
 </style>
 <dialog id="od" aria-labelledby="msg"><div class="card"><button class="x" id="ox" aria-label="닫기">×</button><div id="art"></div><p id="msg"></p>
-<form id="nf"><label for="nick">카페 닉네임</label><input id="nick" maxlength="20" autocomplete="off" placeholder="카페에서 쓰는 닉네임 그대로"><p id="err" role="alert"></p><button id="next">쿠지 뽑으러 가기</button></form></div></dialog>
+<form id="nf"><label for="nick">카페 닉네임</label><input id="nick" maxlength="20" autocomplete="off" placeholder="카페에서 쓰는 닉네임 그대로"><p id="err" role="alert"></p><button id="next">쿠지 뽑으러 가기</button></form>
+<form id="mvf" hidden style="margin-top:14px;padding:16px;border-radius:14px;background:#fdeeda;display:grid;gap:8px;text-align:start"><strong>다른 휴대폰이나 PC에서 뽑으셨나요?</strong><label for="mvno">그때 뽑은 쿠지 번호를 적으면 여기서 이어서 할 수 있어요.</label><input id="mvno" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="예: 123" style="width:100%;height:50px;border:2px solid #d9a79c;border-radius:12px;padding:0 14px;background:#fff;font-family:inherit"><p id="mverr" role="alert" style="color:var(--berry);font-size:15px"></p><button id="mvgo">내 기록 불러오기</button><span style="font-size:15px">번호가 기억나지 않으면 카페 운영진에게 쪽지로 물어봐 주세요.</span></form></div></dialog>
 <dialog id="tk" aria-label="쿠지 결과"><div id="ticket"><div id="inside" aria-live="polite"></div><div id="cover"><span>크리스마스 쿠지</span><span class="num" id="cno"></span></div></div><button id="tear">쿠지 뜯기</button></dialog>
 <style>
 #sf{display:grid;gap:6px;text-align:start}
@@ -201,7 +202,7 @@ dialog::backdrop{background:#4a1024cc}
 #rule{background:#fdeeda;border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.55;margin-top:4px}#rule strong{display:block;color:var(--deep);font-size:16px}
 #sf label.ok{display:flex;gap:10px;align-items:center;min-height:46px}#agree{width:24px;height:24px;flex:none;accent-color:var(--berry)}
 #serr{color:var(--berry);min-height:1.6em;font-size:15px}
-#sd{overflow-y:auto}
+#sd,#od{overflow-y:auto}
 </style>
 <dialog id="sd" aria-labelledby="stit"><div class="card"><button class="x" id="sx" aria-label="닫기">×</button>
 <form id="sf" autocomplete="on" novalidate><h2 id="stit">반택 정보 입력</h2><p id="swhat"></p>
@@ -236,7 +237,7 @@ const patient = async (q, wait) => {
   }
 };
 const queue = id => () => { $(id).textContent = "순서를 기다리는 중이에요…" };
-const sheet = { state: () => V ? call({ a: "state" }) : patient({ a: "state" }), check: q => patient({ a: "check", ...q }, queue("next")), draw: q => patient({ a: "draw", ...q }, queue("go")), memo: q => patient({ a: "memo", ...q }, queue("stick")), ship: q => patient({ a: "ship", ...q }, queue("sgo")) };
+const sheet = { state: () => V ? call({ a: "state" }) : patient({ a: "state" }), check: q => patient({ a: "check", ...q }, queue("next")), draw: q => patient({ a: "draw", ...q }, queue("go")), memo: q => patient({ a: "memo", ...q }, queue("stick")), ship: q => patient({ a: "ship", ...q }, queue("sgo")), move: q => patient({ a: "move", ...q }, queue("mvgo")) };
 
 /* ───────── 저장소 2: 테스트 모드 (이 브라우저에만 저장) ───────── */
 const fresh = () => { const w = {}; CONFIG.prizes.forEach(p => { for (let k = 0; k < p.count; k++) { let n; do n = 1 + rnd(T); while (n in w); w[n] = p.grade } }); return { round: newToken(), w, draws: [], memos: [] } };
@@ -257,10 +258,14 @@ const demo = {
     const m = D.memos.find(m => same(m.nick, d.nick)); if (m) Object.assign(m, { text: q.text, color: q.color }); else D.memos.push({ nick: d.nick, text: q.text, color: q.color, t: Date.now() });
     keep(); return { ok: true };
   },
+  move: async q => {
+    const h = D.draws.find(d => same(d.nick, q.nick) && d.no === q.no); if (!h) return { error: "NOMATCH" };
+    return { token: h.token, nick: h.nick, draws: D.draws.filter(d => d.token === h.token).map(d => ({ no: d.no, grade: d.grade })) };
+  },
   ship: async () => ({ ok: true }) // 테스트 모드에서는 개인정보를 저장하지 않음
 };
 const store = LIVE ? sheet : demo;
-const WHY = { USED: "이미 쿠지를 뽑은 닉네임이에요.", TAKEN: "방금 다른 분이 뽑은 번호예요. 다른 번호를 골라주세요.", BUSY: "지금 참여하는 분이 많아요. 잠시 후 다시 눌러주세요.", NICK: "카페 닉네임을 적어주세요.", NOMEMBER: "회원 명단에 없는 닉네임이에요. 카페 닉네임을 그대로 적었는지 확인해주세요. 새로 가입했거나 닉네임을 바꿨다면 운영진에게 알려주세요.", NODRAW: "쿠지를 뽑은 뒤에 메모를 쓸 수 있어요.", TEXT: "하고 싶은 말을 적어주세요.", EARLY: "보너스 쿠지는 24일 0시부터 뽑을 수 있어요.", WON: "이미 당첨되셔서 보너스 쿠지는 뽑을 수 없어요.", VOID: "확인이 필요한 참여 기록이에요. 카페 운영진에게 알려주세요.", OLD: "보너스 쿠지를 준비하고 있어요. 잠시 후 다시 눌러주세요.", NOWIN: "당첨자만 보낼 수 있어요. 카페 운영진에게 알려주세요.", SHIP: "빠지거나 잘못 적은 칸이 없는지 확인해주세요." };
+const WHY = { USED: "이미 쿠지를 뽑은 닉네임이에요.", TAKEN: "방금 다른 분이 뽑은 번호예요. 다른 번호를 골라주세요.", BUSY: "지금 참여하는 분이 많아요. 잠시 후 다시 눌러주세요.", NICK: "카페 닉네임을 적어주세요.", NOMEMBER: "회원 명단에 없는 닉네임이에요. 카페 닉네임을 그대로 적었는지 확인해주세요. 새로 가입했거나 닉네임을 바꿨다면 운영진에게 알려주세요.", NODRAW: "쿠지를 뽑은 뒤에 메모를 쓸 수 있어요.", TEXT: "하고 싶은 말을 적어주세요.", EARLY: "보너스 쿠지는 24일 0시부터 뽑을 수 있어요.", WON: "이미 당첨되셔서 보너스 쿠지는 뽑을 수 없어요.", VOID: "확인이 필요한 참여 기록이에요. 카페 운영진에게 알려주세요.", OLD: "보너스 쿠지를 준비하고 있어요. 잠시 후 다시 눌러주세요.", NOMATCH: "닉네임과 번호가 맞지 않아요. 다시 확인해주세요.", MANY: "여러 번 틀려서 잠시 막혔어요. 1시간 뒤에 다시 하거나 운영진에게 쪽지를 보내주세요.", NOWIN: "당첨자만 보낼 수 있어요. 카페 운영진에게 알려주세요.", SHIP: "빠지거나 잘못 적은 칸이 없는지 확인해주세요." };
 const why = e => WHY[e] || "연결이 불안정해요. 잠시 후 다시 눌러주세요.";
 
 /* ───────── 상태: V 는 모두의 기록, me 는 내 진행 상황 ───────── */
@@ -354,7 +359,7 @@ function drawWall() {
 const all = () => { drawTree(); drawKuji(); drawWin(); drawWall() };
 
 /* ───────── 동작 ───────── */
-const openMine = () => { $("art").innerHTML = art(me.orn); $("nf").hidden = !!me.nick; $("msg").textContent = me.say || CONFIG.ornaments[me.orn].text; $("nick").value = me.draft || ""; $("err").textContent = ""; if (!$("od").open) $("od").showModal() };
+const openMine = () => { $("art").innerHTML = art(me.orn); $("nf").hidden = !!me.nick; $("msg").textContent = me.say || CONFIG.ornaments[me.orn].text; $("nick").value = me.draft || ""; $("err").textContent = $("mverr").textContent = ""; $("mvf").hidden = true; if (!$("od").open) $("od").showModal() };
 $("orns").onclick = e => {
   const b = e.target.closest(".orn"); if (!b) return; if (soon()) return toast(`${openText}에 열려요. 조금만 기다려주세요!`); const i = +b.dataset.i;
   if (me.orn != null && me.orn !== i) return toast("오너먼트는 한 사람당 하나만 열 수 있어요.");
@@ -362,14 +367,24 @@ $("orns").onclick = e => {
   openMine();
 };
 $("again").onclick = $("say2").onclick = openMine; $("ox").onclick = () => $("od").close();
+const nickErr = code => { $("err").textContent = why(code); $("mvf").hidden = code !== "USED"; if (code === "USED") $("mvf").scrollIntoView({ block: "nearest" }) };
+$("mvf").onsubmit = async e => {
+  e.preventDefault(); if ($("mvgo").disabled) return; const nick = norm($("nick").value), no = +$("mvno").value;
+  if (!nick || !(no >= 1 && no <= T)) return $("mverr").textContent = "닉네임과 1~" + T + " 사이의 번호를 적어주세요.";
+  $("mverr").textContent = ""; $("mvgo").disabled = true; $("mvgo").textContent = "찾는 중이에요…";
+  const r = await store.move({ nick, no }); $("mvgo").disabled = false; $("mvgo").textContent = "내 기록 불러오기";
+  if (r.error) return $("mverr").textContent = why(r.error);
+  const [a, b] = r.draws; me.token = r.token; me.nick = r.nick; if (b) me.first = a; else delete me.first; Object.assign(me, b || a); save();
+  $("mvf").reset(); $("od").close(); last = ""; await refresh(); all(); scrollTo(0, 0); toast("이전 기록을 불러왔어요.");
+};
 $("nick").oninput = e => { me.draft = e.target.value; save() };
 $("nf").onsubmit = async e => {
   e.preventDefault(); if ($("next").disabled) return; const v = norm($("nick").value);
   if (!v) return $("err").textContent = WHY.NICK;
-  me.token ??= newToken(); save(); $("err").textContent = ""; $("next").disabled = true; $("next").textContent = "확인하는 중이에요…";
+  me.token ??= newToken(); save(); $("err").textContent = ""; $("mvf").hidden = true; $("next").disabled = true; $("next").textContent = "확인하는 중이에요…";
   const r = await store.check({ nick: v, token: me.token });
   $("next").disabled = false; $("next").textContent = "쿠지 뽑으러 가기";
-  if (r.error) return $("err").textContent = why(r.error);
+  if (r.error) return nickErr(r.error);
   me.nick = v; save(); $("od").close(); all(); scrollTo(0, 0);
 };
 $("tabs").onclick = e => { const b = e.target.closest("button"); if (b) { page = +b.dataset.p; drawKuji(); $("tabs").children[page].focus() } };
@@ -381,7 +396,7 @@ $("go").onclick = async () => {
   if (turn === 2 && !r.error && r.turn !== 2) r.error = "OLD";
   busy = force = false;
   if (r.error) {
-    if (r.error === "USED" || r.error === "NOMEMBER") { me.nick = null; sel = 0; save(); all(); scrollTo(0, 0); openMine(); return $("err").textContent = WHY[r.error] }
+    if (r.error === "USED" || r.error === "NOMEMBER") { me.nick = null; sel = 0; save(); all(); scrollTo(0, 0); openMine(); return nickErr(r.error) }
     if (turn === 2 && r.error === "NODRAW") { me = { orn: me.orn, say: me.say, round: me.round }; again = false; sel = 0; save(); all(); scrollTo(0, 0); openMine(); return $("err").textContent = "참여 기록이 초기화됐어요. 닉네임을 다시 적고 뽑아주세요." }
     if (["EARLY", "WON", "VOID", "OLD"].includes(r.error)) { again = false; sel = 0 }
     if (r.error === "TAKEN") sel = 0;
