@@ -193,7 +193,7 @@ dialog::backdrop{background:#4a1024cc}
 </style>
 <dialog id="od" aria-labelledby="msg"><div class="card"><button class="x" id="ox" aria-label="닫기">×</button><div id="art"></div><p id="msg"></p>
 <form id="nf"><label for="nick">카페 닉네임</label><input id="nick" maxlength="20" autocomplete="off" placeholder="카페에서 쓰는 닉네임 그대로"><p id="err" role="alert"></p><button id="next">쿠지 뽑으러 가기</button></form>
-<form id="mvf" hidden style="margin-top:14px;padding:16px;border-radius:14px;background:#fdeeda;display:grid;gap:8px;text-align:start"><strong>다른 휴대폰이나 PC에서 뽑으셨나요?</strong><label for="mvno">그때 뽑은 쿠지 번호를 적으면 여기서 이어서 할 수 있어요.</label><input id="mvno" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="예: 123" style="width:100%;height:50px;border:2px solid #d9a79c;border-radius:12px;padding:0 14px;background:#fff;font-family:inherit"><p id="mverr" role="alert" style="color:var(--berry);font-size:15px"></p><button id="mvgo">내 기록 불러오기</button><span style="font-size:15px">번호가 기억나지 않으면 카페 운영진에게 쪽지로 물어봐 주세요.</span></form></div></dialog>
+<form id="mvf" hidden style="margin-top:14px;padding:16px;border-radius:14px;background:#fdeeda;display:grid;gap:8px;text-align:start"><strong>다른 휴대폰이나 PC에서 뽑으셨나요?</strong><label for="mvno">처음 뽑은 쿠지 번호를 적으면 여기서 이어서 할 수 있어요.</label><input id="mvno" inputmode="numeric" maxlength="3" autocomplete="off" placeholder="예: 123" style="width:100%;height:50px;border:2px solid #d9a79c;border-radius:12px;padding:0 14px;background:#fff;font-family:inherit"><p id="mverr" role="alert" style="color:var(--berry);font-size:15px"></p><button id="mvgo">내 기록 불러오기</button><span style="font-size:15px">번호가 기억나지 않으면 카페 운영진에게 쪽지로 물어봐 주세요.</span></form></div></dialog>
 <dialog id="tk" aria-label="쿠지 결과"><div id="ticket"><div id="inside" aria-live="polite"></div><div id="cover"><span>크리스마스 쿠지</span><span class="num" id="cno"></span></div></div><button id="tear">쿠지 뜯기</button></dialog>
 <style>
 #sf{display:grid;gap:6px;text-align:start}
@@ -248,7 +248,7 @@ const demo = {
   check: async q => D.draws.some(d => same(d.nick, q.nick) && d.token !== q.token) ? { error: "USED" } : { ok: true },
   draw: async q => {
     const mine = D.draws.filter(d => d.token === q.token);
-    if (q.turn === 2 ? mine.length !== 1 || mine[0].grade : D.draws.some(d => same(d.nick, q.nick))) return { error: "USED" };
+    if (q.turn > 1 ? mine.length !== q.turn - 1 || mine.some(d => d.grade) : D.draws.some(d => same(d.nick, q.nick))) return { error: "USED" };
     if (D.draws.some(d => d.no === q.no)) return { error: "TAKEN" };
     if (force && !D.w[q.no]) { const n = Object.keys(D.w).find(n => !D.draws.some(d => d.no === +n)); if (n) { D.w[q.no] = D.w[n]; delete D.w[n] } }
     const d = { no: q.no, nick: q.nick, token: q.token, grade: D.w[q.no] || null }; D.draws.push(d); keep(); return { ...d, turn: q.turn };
@@ -265,13 +265,15 @@ const demo = {
   ship: async () => ({ ok: true }) // 테스트 모드에서는 개인정보를 저장하지 않음
 };
 const store = LIVE ? sheet : demo;
-const WHY = { USED: "이미 쿠지를 뽑은 닉네임이에요.", TAKEN: "방금 다른 분이 뽑은 번호예요. 다른 번호를 골라주세요.", BUSY: "지금 참여하는 분이 많아요. 잠시 후 다시 눌러주세요.", NICK: "카페 닉네임을 적어주세요.", NOMEMBER: "회원 명단에 없는 닉네임이에요. 카페 닉네임을 그대로 적었는지 확인해주세요. 새로 가입했거나 닉네임을 바꿨다면 운영진에게 알려주세요.", NODRAW: "쿠지를 뽑은 뒤에 메모를 쓸 수 있어요.", TEXT: "하고 싶은 말을 적어주세요.", EARLY: "보너스 쿠지는 24일 0시부터 뽑을 수 있어요.", WON: "이미 당첨되셔서 보너스 쿠지는 뽑을 수 없어요.", VOID: "확인이 필요한 참여 기록이에요. 카페 운영진에게 알려주세요.", OLD: "보너스 쿠지를 준비하고 있어요. 잠시 후 다시 눌러주세요.", NOMATCH: "닉네임과 번호가 맞지 않아요. 다시 확인해주세요.", MANY: "여러 번 틀려서 잠시 막혔어요. 1시간 뒤에 다시 하거나 운영진에게 쪽지를 보내주세요.", NOWIN: "당첨자만 보낼 수 있어요. 카페 운영진에게 알려주세요.", SHIP: "빠지거나 잘못 적은 칸이 없는지 확인해주세요." };
+const WHY = { USED: "이미 쿠지를 뽑은 닉네임이에요.", TAKEN: "방금 다른 분이 뽑은 번호예요. 다른 번호를 골라주세요.", BUSY: "지금 참여하는 분이 많아요. 잠시 후 다시 눌러주세요.", NICK: "카페 닉네임을 적어주세요.", NOMEMBER: "회원 명단에 없는 닉네임이에요. 카페 닉네임을 그대로 적었는지 확인해주세요. 새로 가입했거나 닉네임을 바꿨다면 운영진에게 알려주세요.", NODRAW: "쿠지를 뽑은 뒤에 메모를 쓸 수 있어요.", TEXT: "하고 싶은 말을 적어주세요.", EARLY: "보너스 쿠지는 아직 열리지 않았어요. 잠시 후 다시 눌러주세요.", WON: "이미 당첨되셔서 보너스 쿠지는 뽑을 수 없어요.", VOID: "확인이 필요한 참여 기록이에요. 카페 운영진에게 알려주세요.", OLD: "보너스 쿠지를 준비하고 있어요. 잠시 후 다시 눌러주세요.", NOMATCH: "닉네임과 번호가 맞지 않아요. 다시 확인해주세요.", MANY: "여러 번 틀려서 잠시 막혔어요. 1시간 뒤에 다시 하거나 운영진에게 쪽지를 보내주세요.", NOWIN: "당첨자만 보낼 수 있어요. 카페 운영진에게 알려주세요.", SHIP: "빠지거나 잘못 적은 칸이 없는지 확인해주세요." };
 const why = e => WHY[e] || "연결이 불안정해요. 잠시 후 다시 눌러주세요.";
 
 /* ───────── 상태: V 는 모두의 기록, me 는 내 진행 상황 ───────── */
 let V = null, me = read(KEY + "-me") || {}, pics = [], page = 0, sel = 0, timer, busy = false, last = "", shown = 40, editing = false, again = false;
-/* 보너스: 이 시각부터 꽝이었던 분은 한 장 더 (구글 시트 코드의 BONUS_AT 과 같아야 함) */
-const bonusAt = Date.parse("2026-12-24T00:00:00+09:00"), chance = () => !!me.no && !me.first && !me.grade, bonus = () => chance() && Date.now() >= bonusAt;
+/* 보너스: 각 시각부터 꽝만 나온 분은 한 장씩 더 (구글 시트 코드의 BONUS_AT 과 같아야 함). me.past 는 이번 결과 전에 뽑은 꽝들 */
+const bonusAt = ["2026-12-24T00:00:00+09:00", "2026-12-27T00:00:00+09:00"].map(t => Date.parse(t));
+if (me.first) { me.past = [me.first]; delete me.first }
+const past = () => me.past || [], nextAt = () => bonusAt[past().length], chance = () => !!me.no && !me.grade && !!nextAt(), bonus = () => chance() && Date.now() >= nextAt();
 if (me.orn >= CONFIG.ornaments.length) me = {};
 const save = () => write(KEY + "-me", me);
 async function refresh() {
@@ -281,7 +283,7 @@ async function refresh() {
   if (me.round && me.round !== s.round) { me = {}; editing = again = false; sel = 0; $("memo").value = "" }
   me.round = s.round; save();
   if (me.no) {
-    for (const n of [me.no, me.first?.no]) if (n && !s.taken.includes(n)) s.taken.push(n);
+    for (const n of [me.no, ...past().map(d => d.no)]) if (n && !s.taken.includes(n)) s.taken.push(n);
     if (me.grade && !s.wins.some(w => w.grade === me.grade && same(w.nick, me.nick))) s.wins.push({ grade: me.grade, nick: me.nick });
     if (me.sent && Date.now() - me.sent.at < 60000) { const m = s.memos.find(m => same(m.nick, me.nick)); if (m) Object.assign(m, { text: me.sent.text, color: me.sent.color }); else s.memos.push({ nick: me.nick, t: me.sent.at, text: me.sent.text, color: me.sent.color }) }
   }
@@ -328,10 +330,10 @@ function drawKuji() {
   $("tree").hidden = on; $("kuji").hidden = !on; $("ask").hidden = done; $("ask").lastChild.textContent = again ? "님, 한\u00a0장 더 골라주세요" : "님, 한\u00a0장 골라주세요"; $("told").hidden = !done;
   $("who").textContent = $("who2").textContent = me.nick || ""; $("n").textContent = left ?? "…"; $("tot").textContent = T;
   $("mine").hidden = !done && left !== 0; $("pick").hidden = done || !left;
-  $("mine").textContent = done ? `${me.first ? me.first.no + "번은 꽝, 보너스 " : ""}${me.no}번 쿠지 결과: ${me.grade ? me.grade + " " + prize(me.grade).name + " 당첨!" : "꽝! 함께해 주셔서 고마워요."}` : "준비한 쿠지가 모두 소진됐어요.";
+  $("mine").textContent = done ? `${past().length ? past().map(d => d.no + "번").join(", ") + "은 꽝, 보너스 " : ""}${me.no}번 쿠지 결과: ${me.grade ? me.grade + " " + prize(me.grade).name + " 당첨!" : "꽝! 함께해 주셔서 고마워요."}` : "준비한 쿠지가 모두 소진됐어요.";
   if (done && chance() && left) {
     if (bonus()) { const b = document.createElement("button"); b.id = "more1"; b.textContent = "보너스로 한 번 더 뽑기"; b.style.cssText = "display:block;margin:12px auto 0"; b.onclick = goAgain; $("mine").append(b) }
-    else $("mine").append(document.createElement("br"), "24일 0시부터 한 장 더 뽑을 수 있어요!");
+    else $("mine").append(document.createElement("br"), `${new Date(nextAt()).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", day: "numeric" })} 0시부터 한 장 더 뽑을 수 있어요!`);
   }
   if (done && me.grade) { const b = document.createElement("button"); b.id = "shipbtn"; b.textContent = me.shipped ? "반택 정보 다시 보내기" : "반택 정보 입력하기"; b.style.cssText = "display:block;margin:12px auto 0"; b.onclick = openShip; if (me.shipped) $("mine").append(document.createElement("br"), "반택 정보를 잘 받았어요."); $("mine").append(b) }
   if (done && V && !myMemo()) { const b = document.createElement("button"); b.textContent = "메모 남기러 가기"; b.style.cssText = "display:block;margin:12px auto 0"; b.onclick = () => $("wall").scrollIntoView({ behavior: "smooth" }); $("mine").append(b) }
@@ -340,7 +342,7 @@ function drawKuji() {
   $("rand").disabled = busy; $("go").disabled = !sel || busy; $("go").textContent = busy ? "뽑는 중이에요…" : sel ? sel + "번 쿠지 뽑기" : "번호를 골라주세요";
 }
 const goAgain = () => { again = true; sel = 0; drawKuji(); scrollTo(0, 0) };
-if (Date.now() < bonusAt) setTimeout(() => { if (V && !$("tk").open) drawKuji() }, bonusAt - Date.now() + 500);
+bonusAt.forEach(t => { if (Date.now() < t) setTimeout(() => { if (V && !$("tk").open) drawKuji() }, t - Date.now() + 500) });
 const shots = p => `<div class="pics">${(p.images || []).map(u => `<img src="${esc(u)}" alt="">`).join("")}</div>`;
 function drawWin() {
   const by = {}; V?.wins.forEach(w => (by[w.grade] ??= []).push(w.nick));
@@ -374,7 +376,7 @@ $("mvf").onsubmit = async e => {
   $("mverr").textContent = ""; $("mvgo").disabled = true; $("mvgo").textContent = "찾는 중이에요…";
   const r = await store.move({ nick, no }); $("mvgo").disabled = false; $("mvgo").textContent = "내 기록 불러오기";
   if (r.error) return $("mverr").textContent = why(r.error);
-  const [a, b] = r.draws; me.token = r.token; me.nick = r.nick; if (b) me.first = a; else delete me.first; Object.assign(me, b || a); save();
+  me.token = r.token; me.nick = r.nick; me.past = r.draws.slice(0, -1); Object.assign(me, r.draws.at(-1)); save();
   $("mvf").reset(); $("od").close(); last = ""; await refresh(); all(); scrollTo(0, 0); toast("이전 기록을 불러왔어요.");
 };
 $("nick").oninput = e => { me.draft = e.target.value; save() };
@@ -392,17 +394,17 @@ $("board").onclick = e => { const b = e.target.closest("button"); if (b && !b.di
 $("rand").onclick = () => { const f = []; for (let n = 1; n <= T; n++) V.taken.has(n) || f.push(n); sel = f[rnd(f.length)]; page = Math.floor((sel - 1) / 100); drawKuji() };
 $("go").onclick = async () => {
   if (busy || !sel) return; busy = true; force = !LIVE && $("force").checked; drawKuji();
-  const turn = me.no ? 2 : 1, r = await store.draw({ nick: me.nick, no: sel, token: me.token, turn });
-  if (turn === 2 && !r.error && r.turn !== 2) r.error = "OLD";
+  const turn = me.no ? past().length + 2 : 1, r = await store.draw({ nick: me.nick, no: sel, token: me.token, turn });
+  if (turn > 1 && !r.error && r.turn !== turn) r.error = "OLD";
   busy = force = false;
   if (r.error) {
     if (r.error === "USED" || r.error === "NOMEMBER") { me.nick = null; sel = 0; save(); all(); scrollTo(0, 0); openMine(); return nickErr(r.error) }
-    if (turn === 2 && r.error === "NODRAW") { me = { orn: me.orn, say: me.say, round: me.round }; again = false; sel = 0; save(); all(); scrollTo(0, 0); openMine(); return $("err").textContent = "참여 기록이 초기화됐어요. 닉네임을 다시 적고 뽑아주세요." }
+    if (turn > 1 && r.error === "NODRAW") { me = { orn: me.orn, say: me.say, round: me.round }; again = false; sel = 0; save(); all(); scrollTo(0, 0); openMine(); return $("err").textContent = "참여 기록이 초기화됐어요. 닉네임을 다시 적고 뽑아주세요." }
     if (["EARLY", "WON", "VOID", "OLD"].includes(r.error)) { again = false; sel = 0 }
     if (r.error === "TAKEN") sel = 0;
     toast(why(r.error)); drawKuji(); return refresh();
   }
-  if (turn === 2) me.first = { no: me.no, grade: me.grade }; again = false;
+  me.past = turn > 1 ? [...past(), { no: me.no, grade: me.grade }] : []; again = false;
   Object.assign(me, { no: r.no, nick: r.nick, grade: r.grade }); save(); sel = 0; $("force").checked = false; drawKuji();
   $("cno").textContent = me.no; $("ticket").className = ""; $("inside").className = ""; $("inside").innerHTML = ""; $("tear").textContent = "쿠지 뜯기"; $("mine").hidden = true; $("tk").showModal();
 };
